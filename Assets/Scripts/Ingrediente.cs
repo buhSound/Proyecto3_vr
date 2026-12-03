@@ -2,15 +2,13 @@ using UnityEngine;
 
 public enum TipoIngrediente
 {
-    Carne,
-    Cebolla,
     Tomate,
     Lechuga,
     Queso,
-    Condimento,
+    Jamon,
+    Palta,
     PanBase,
-    PanTapa
-
+    PanTapa,
 }
 public class Ingrediente : MonoBehaviour
 {
