@@ -16,7 +16,10 @@ public class EstacionCafe : MonoBehaviour
     public float duracionLlenado = 3.0f;
     [Tooltip("Si se aleja mientras sirve, se cancela")]
     public float distanciaCancelacion = 0.25f;
-        
+
+    [Header("Sistema de Ordenes")]
+    public GestorPedidos gestorPedidos;
+
     [Tooltip("Image de UI en modo Filled para mostrar el porcentaje de carga.")]
     public Image barraProgreso;
     private VasoCafe vasoActual;
@@ -66,11 +69,15 @@ public class EstacionCafe : MonoBehaviour
         if (Time.time - ultimoToqueBoton < 0.6f) return;
         ultimoToqueBoton = Time.time;
 
-        if (vasoActual == null || vasoActual.llenandose || vasoActual.estaLleno) return;
+        if (vasoActual == null || vasoActual.llenandose) return;
 
         // Verifica que el vaso siga realmente debajo del dispensador
         float distancia = Vector3.Distance(vasoActual.transform.position, transform.position);
         if (distancia > distanciaCancelacion) return;
+
+        gestorPedidos?.RegistrarCafePreparado(vasoActual.tipoCafe);
+
+        if (vasoActual.estaLleno) return;
 
         corrutinaLlenado = StartCoroutine(LlenarVasoCoroutine());
     }

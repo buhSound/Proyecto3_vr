@@ -19,6 +19,9 @@ public class CortarTorta : MonoBehaviour
     public float impulsoVertical = 0.15f;
     public float tiempoIgnorarColision = 0.25f;
 
+    [Header("Sistema de Ordenes")]
+    public GestorPedidos gestorPedidos;
+
     private Vector3 posicionEntrada;
     private bool yaCortoEnEstaPasada = false;
     private float ultimoCorte = -10f;
@@ -73,6 +76,7 @@ public class CortarTorta : MonoBehaviour
 
         // Se instancia SIN padre para heredar físicas libres en el mundo
         GameObject trozo = Instantiate(prefabTrozo, origen.position, origen.rotation);
+        gestorPedidos?.RegistrarCorteTorta();
 
         // Asegura que el Rigidbody esté activo y no congelado
         if (trozo.TryGetComponent(out Rigidbody rb))
