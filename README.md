@@ -22,4 +22,4 @@ Soporte para **Hand Tracking** y mandos, agarre fisico, interaccion, teletranspo
 ## Requisitos y Configuracion
 
 * **Meta Quest 2 / 3 / Pro**
-* Descargar la ultima version compilada -> [**Releases**]
+* Descargar la ultima version compilada -> [**Releases**] (https://github.com/buhSound/Proyecto3_vr/releases/tag/v1.0)
